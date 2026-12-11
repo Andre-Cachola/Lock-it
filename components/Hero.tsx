@@ -27,7 +27,7 @@ export function Hero() {
           </h1>
           <div className="hero-copy">
             <p className="mt-5 max-w-[28rem] text-[clamp(1.15rem,1.6vw,1.45rem)] leading-[1.35] font-medium text-ink text-balance">
-              A helmet locker for students who ride to school. Tap your School ID and your door opens.
+              A helmet locker for students who ride a motorcycle to school. Tap your School ID and your door opens.
             </p>
             <div className="pointer-events-auto mt-7 flex flex-wrap gap-3">
               <a

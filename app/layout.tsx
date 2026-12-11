@@ -22,7 +22,7 @@ const body = Hanken_Grotesk({
 export const metadata: Metadata = {
   title: "LOCKIT · Helmet lockers that open with your School ID",
   description:
-    "LOCKIT is a stackable helmet locker for students who ride to school. Tap your School ID, the door opens, your helmet stays dry and safe.",
+    "LOCKIT is a stackable helmet locker for students who ride a motorcycle to school. Tap your School ID, the door opens, your helmet stays dry and safe.",
 };
 
 export const viewport: Viewport = {

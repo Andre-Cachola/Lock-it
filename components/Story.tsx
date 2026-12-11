@@ -10,7 +10,7 @@ const StoryScene = dynamic(() => import("./three/StoryScene"), { ssr: false });
 type Chapter = { from: number; step?: number; title: string; body: string };
 
 const chapters: Chapter[] = [
-  { from: 0, title: "24 lockers, one platform", body: "The stack stands where students park. Every box has its own door and its own number." },
+  { from: 0, title: "24 lockers, one platform", body: "The stack stands beside the motorcycle parking. Every box has its own door and its own number." },
   { from: 0.13, step: 1, title: "Tap", body: "Hold your School ID on the tap zone of your door." },
   { from: 0.22, step: 2, title: "Check", body: "The reader matches your ID to your locker. The tap zone turns green." },
   { from: 0.28, step: 3, title: "Open", body: "The door unlocks and swings open." },
@@ -23,7 +23,7 @@ const chapters: Chapter[] = [
   {
     from: 0.88,
     title: "Back in the stack",
-    body: "Each box pins onto the one below it, so a school can add more boxes as more students ride.",
+    body: "Each box pins onto the one below it, so a school can add more boxes as more students ride in.",
   },
 ];
 

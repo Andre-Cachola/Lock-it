@@ -42,23 +42,39 @@ function Helmet({
   );
 }
 
-function Bike() {
+/** A commuter motorcycle, the way most students get to school. */
+function Motorcycle() {
   return (
-    <g stroke={INK} strokeLinecap="round" strokeLinejoin="round" fill="none">
-      <circle cx="140" cy="236" r="36" strokeWidth="10" />
-      <circle cx="340" cy="236" r="36" strokeWidth="10" />
-      <path d="M140 236 L200 186 H305 L340 236" strokeWidth="9" />
-      <path d="M305 186 L322 146 H350" strokeWidth="9" />
-      <rect
-        x="196"
-        y="170"
-        width="104"
-        height="16"
-        rx="8"
-        fill={INK}
-        stroke="none"
-      />
-      <path d="M215 210 H280" strokeWidth="14" stroke={BLUE} />
+    <g strokeLinecap="round" strokeLinejoin="round">
+      {/* exhaust */}
+      <path d="M236 242 H122 l-28 -6" stroke="#9aa3ab" strokeWidth="10" fill="none" />
+      {/* swingarm and fork */}
+      <path d="M128 236 L214 214" stroke={INK} strokeWidth="9" fill="none" />
+      <path d="M356 236 L316 148" stroke="#9aa3ab" strokeWidth="10" fill="none" />
+      {/* wheels */}
+      {[128, 356].map((x) => (
+        <g key={x}>
+          <circle cx={x} cy="236" r="34" stroke={INK} strokeWidth="14" fill="none" />
+          <circle cx={x} cy="236" r="10" fill="#c3c9cf" />
+        </g>
+      ))}
+      {/* fenders */}
+      <path d="M84 224 A46 46 0 0 1 152 192" stroke={INK} strokeWidth="8" fill="none" />
+      <path d="M324 210 A42 42 0 0 1 394 220" stroke={INK} strokeWidth="8" fill="none" />
+      {/* engine */}
+      <rect x="196" y="194" width="72" height="46" rx="8" fill="#4a5468" />
+      <path d="M210 206 h44 M210 216 h44 M210 226 h44" stroke="#8a95a0" strokeWidth="3" />
+      {/* body and tank */}
+      <path d="M170 176 H250 Q270 148 300 146 L318 152 L298 198 H190 Z" fill={BLUE} />
+      <path d="M262 168 Q276 156 294 156" stroke="#fff" strokeOpacity="0.35" strokeWidth="5" fill="none" />
+      {/* seat */}
+      <path d="M168 160 H256 a8 8 0 0 1 0 16 H168 a8 8 0 0 1 0 -16z" fill={INK} />
+      <rect x="152" y="164" width="16" height="9" rx="3" fill={RED} />
+      {/* handlebar, mirror, headlight */}
+      <path d="M314 144 L300 126 H282" stroke={INK} strokeWidth="8" fill="none" />
+      <path d="M302 128 l-6 -16" stroke={INK} strokeWidth="4" />
+      <circle cx="295" cy="108" r="7" fill={INK} />
+      <circle cx="330" cy="162" r="11" fill={AMBER} stroke={INK} strokeWidth="3" />
     </g>
   );
 }
@@ -76,14 +92,14 @@ function ParkingScene() {
           strokeLinecap="round"
         />
       ))}
-      <Bike />
-      <Helmet x={252} y={160} s={0.78} r={-8} />
+      <Motorcycle />
+      <Helmet x={214} y={148} s={0.78} r={-8} />
       <g stroke={AMBER} strokeWidth="5" strokeLinecap="round">
-        <path d="M214 124 l14 -10 l-2 14 l14 -10" fill="none" />
-        <path d="M286 112 l12 6" />
-        <path d="M292 100 l14 4" />
+        <path d="M168 112 l14 -10 l-2 14 l14 -10" fill="none" />
+        <path d="M252 100 l12 6" />
+        <path d="M258 88 l14 4" />
       </g>
-      {/* another rider's handlebar bumping in */}
+      {/* another rider's motorcycle squeezing in */}
       <g
         stroke={INK}
         strokeWidth="9"
@@ -125,7 +141,7 @@ function WeatherScene() {
           />
         ))}
       </g>
-      <g transform="translate(-78 -6)">
+      <g transform="translate(-112 -10)">
         <path
           d="M250 92 a34 34 0 0 1 62 -22 a28 28 0 0 1 50 14 a24 24 0 0 1 -4 48 H262 a26 26 0 0 1 -12 -40 z"
           fill="#fff"
@@ -142,11 +158,11 @@ function WeatherScene() {
           ))}
         </g>
       </g>
-      <Bike />
-      <Helmet x={248} y={160} s={0.78} />
+      <Motorcycle />
+      <Helmet x={214} y={148} s={0.78} />
       <g fill={BLUE}>
-        <path d="M206 176 q-5 9 0 12 q5 -3 0 -12z" />
-        <path d="M296 178 q-5 9 0 12 q5 -3 0 -12z" />
+        <path d="M176 160 q-5 9 0 12 q5 -3 0 -12z" />
+        <path d="M254 162 q-5 9 0 12 q5 -3 0 -12z" />
       </g>
     </>
   );
@@ -211,7 +227,7 @@ function ClassScene() {
 const scenes = [
   {
     title: "Scratched in the parking lot",
-    body: "Left on the seat, it gets knocked over and scuffed by other riders squeezing past.",
+    body: "Left on the motorcycle seat, it gets knocked off and scuffed by other riders squeezing past.",
     art: <ParkingScene />,
   },
   {
@@ -280,12 +296,11 @@ export function Problem() {
       <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-24 sm:px-8 sm:py-32 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20 lg:py-0">
         <div className="lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:items-center">
           <div>
-            <h2 className="display text-[clamp(3rem,5.6vw,5.6rem)] text-ink text-balance">
-              You rode to school. Now where does the helmet go?
+            <h2 className="display text-[clamp(2.8rem,4.7vw,4.8rem)] text-ink text-balance">
+              You rode your motorcycle to school. Now where does the helmet go?
             </h2>
             <p className="mt-6 max-w-[36ch] text-[18px] text-ink-soft">
-              Campuses give riders a parking spot, but nowhere to leave the
-              helmet. So it ends up in one of three places.
+              Lots of students ride a motorcycle to class. Campuses give them a parking spot, but nowhere to leave the helmet. So it ends up in one of three places.
             </p>
             <ol className="mt-10 hidden space-y-1 lg:block">
               {scenes.map((s, i) => (

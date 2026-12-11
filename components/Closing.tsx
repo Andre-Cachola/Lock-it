@@ -2,7 +2,7 @@ const reasons = [
   { title: "Only you can open it", body: "Your locker answers to your School ID and nobody else's." },
   { title: "Nothing extra to carry", body: "No key, no code, no app. Just the ID already in your pocket." },
   { title: "Room for a full helmet", body: "65 cm inside on every side, with a mat so it doesn't roll." },
-  { title: "Grows with the school", body: "Boxes pin together. Add another stack when more students ride." },
+  { title: "Grows with the school", body: "Boxes pin together. Add another stack when more students ride in." },
 ];
 
 export function Closing() {
@@ -19,7 +19,7 @@ export function Closing() {
         </div>
 
         <div className="mt-24 flex flex-col items-start gap-8 sm:mt-32 lg:flex-row lg:items-end lg:justify-between">
-          <h2 className="display max-w-[12ch] text-[clamp(3.6rem,9vw,9rem)]">Park the bike. Tap. Go to class.</h2>
+          <h2 className="display max-w-[12ch] text-[clamp(3.6rem,9vw,9rem)]">Park your motorcycle. Tap. Go to class.</h2>
           <a
             href="#try"
             className="rounded-full bg-amber px-7 py-4 text-[17px] font-semibold text-ink shadow-[inset_0_-3px_0_rgba(15,27,51,0.18)] transition-transform hover:-translate-y-0.5"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
+import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { PresentationControls } from "@react-three/drei";
 import { easing } from "maath";
@@ -9,14 +10,44 @@ import { Stack } from "./Stack";
 import { FloorGrid, Studio } from "./Studio";
 import { prefersReducedMotion, useInView } from "./useInView";
 
-function Rig({ children }: { children: React.ReactNode }) {
+/** Free strip of the canvas (px from its top) that the stack should fit into on narrow screens. */
+export type Band = () => [number, number] | null;
+
+const STACK_TOP = new THREE.Vector3(0, 2.95, 0);
+const STACK_FOOT = new THREE.Vector3(0, 0, 0);
+const v = new THREE.Vector3();
+
+function Rig({ children, band }: { children: React.ReactNode; band?: Band }) {
   const { size } = useThree();
   const wide = size.width >= 900;
+  // narrow screens: how far to slide the view, and how much further to back off, so the stack sits clear of the copy
+  const shift = useRef(0);
+  const back = useRef(1);
   // on narrow screens, back the camera off until the whole stack fits across
   const aspect = size.width / size.height;
   const halfH = Math.atan(Math.tan((15 * Math.PI) / 180) * aspect);
-  const dist = wide ? 12.5 : Math.max(11, 2.55 / Math.tan(halfH));
+  const fitDist = wide ? 12.5 : Math.max(11, 2.55 / Math.tan(halfH));
   useFrame((state, dt) => {
+    const cam = state.camera as THREE.PerspectiveCamera;
+    const strip = wide ? null : band?.();
+    if (strip) {
+      const { width: w, height: h } = state.size;
+      const toPx = (p: THREE.Vector3) => (1 - v.copy(p).project(cam).y) * 0.5 * h;
+      const top = toPx(STACK_TOP);
+      const foot = toPx(STACK_FOOT);
+      const room = Math.max(strip[1] - strip[0], 80);
+      // too tall for the strip: step back a little; then centre it in the strip
+      const wantBack = THREE.MathUtils.clamp((back.current * (foot - top)) / (room * 0.9), 1, 1.8);
+      back.current = THREE.MathUtils.damp(back.current, wantBack, 4, dt);
+      const err = (top + foot) / 2 - (strip[0] + strip[1]) / 2;
+      shift.current = THREE.MathUtils.damp(shift.current, shift.current + err, 6, dt);
+      cam.setViewOffset(w, h, 0, Math.round(shift.current), w, h);
+    } else if (cam.view?.enabled) {
+      shift.current = 0;
+      back.current = 1;
+      cam.clearViewOffset();
+    }
+    const dist = fitDist * back.current;
     // the camera leans toward the pointer
     const px = state.pointer.x * (wide ? 0.9 : 0.3);
     const py = state.pointer.y * (wide ? 0.5 : 0.2);
@@ -59,7 +90,7 @@ function Lockers() {
   return <Stack states={states} intro={!reduce} onDoorClick={toggle} />;
 }
 
-export default function HeroScene() {
+export default function HeroScene({ band }: { band?: Band }) {
   const wrap = useRef<HTMLDivElement>(null);
   const inView = useInView(wrap);
   return (
@@ -72,7 +103,7 @@ export default function HeroScene() {
         onPointerMissed={() => (document.body.style.cursor = "")}
       >
         <Studio shadowScale={14} />
-        <Rig>
+        <Rig band={band}>
           <PresentationControls
             global={false}
             cursor={false}

@@ -1,20 +1,31 @@
 "use client";
 
+import { useCallback, useRef } from "react";
 import dynamic from "next/dynamic";
 
 const HeroScene = dynamic(() => import("./three/HeroScene"), { ssr: false });
 
 export function Hero() {
+  const section = useRef<HTMLElement>(null);
+  const copy = useRef<HTMLDivElement>(null);
+  const hint = useRef<HTMLParagraphElement>(null);
+  // on phones the stack sits in the space left between the buttons and the hint
+  const band = useCallback((): [number, number] | null => {
+    if (!section.current || !copy.current || !hint.current) return null;
+    const top = section.current.getBoundingClientRect().top;
+    return [copy.current.getBoundingClientRect().bottom - top + 24, hint.current.getBoundingClientRect().top - top - 16];
+  }, []);
+
   return (
-    <section id="top" className="grain relative h-[100svh] min-h-[640px] overflow-hidden">
+    <section id="top" ref={section} className="grain relative h-[100svh] min-h-[560px] overflow-hidden sm:min-h-[640px]">
       <div className="absolute inset-0 z-0 touch-pan-y">
-        <HeroScene />
+        <HeroScene band={band} />
       </div>
       {/* keeps the copy clear of the grid floor on wide screens */}
       <div className="pointer-events-none absolute inset-y-0 left-0 z-[1] hidden w-[46vw] bg-gradient-to-r from-concrete via-concrete/80 to-transparent lg:block" />
 
       <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-[1400px] flex-col px-4 pt-24 sm:px-8 lg:justify-center lg:pt-0">
-        <div className="max-w-[34rem]">
+        <div ref={copy} className="max-w-[34rem]">
           <h1
             aria-label="LOCKIT"
             className="display hero-word overflow-hidden pb-[0.04em] text-[clamp(4.5rem,10.5vw,10.5rem)] text-ink"
@@ -59,6 +70,7 @@ export function Hero() {
           </div>
         </div>
         <p
+          ref={hint}
           className="hero-copy absolute inset-x-4 bottom-[max(1.5rem,env(safe-area-inset-bottom))] text-center text-[14px] text-ink-soft sm:inset-x-8 lg:text-left"
           style={{ animationDelay: "1.1s" }}
         >

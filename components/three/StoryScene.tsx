@@ -46,6 +46,7 @@ function Director({ progress, labels }: { progress: { current: number }; labels:
   const states = useMemo(() => Array.from({ length: 24 }, () => newBoxState()), []);
   const look = useRef(new THREE.Vector3(0, 1.45, 0));
   const platformFade = useRef(1);
+  const viewKey = useRef("");
 
   useFrame((state, dt) => {
     const p = progress.current;
@@ -64,6 +65,15 @@ function Director({ progress, labels }: { progress: { current: number }; labels:
     if (cam.filmOffset !== off) {
       cam.filmOffset = off;
       cam.updateProjectionMatrix();
+    }
+    // portrait screens: lift the subject above the caption card at the bottom
+    const { width: w, height: h } = state.size;
+    const lift = aspect < 1 ? Math.round(h * 0.15) : 0;
+    const view = `${w}x${h}x${lift}`;
+    if (viewKey.current !== view) {
+      viewKey.current = view;
+      if (lift) cam.setViewOffset(w, h, 0, lift, w, h);
+      else cam.clearViewOffset();
     }
 
     easing.damp3(state.camera.position, vPos, 0.35, dt);

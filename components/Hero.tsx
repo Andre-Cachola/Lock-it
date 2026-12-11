@@ -7,7 +7,7 @@ const HeroScene = dynamic(() => import("./three/HeroScene"), { ssr: false });
 export function Hero() {
   return (
     <section id="top" className="grain relative h-[100svh] min-h-[640px] overflow-hidden">
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 touch-pan-y">
         <HeroScene />
       </div>
       {/* keeps the copy clear of the grid floor on wide screens */}
@@ -58,8 +58,12 @@ export function Hero() {
             </dl>
           </div>
         </div>
-        <p className="hero-copy absolute bottom-6 hidden text-[14px] text-ink-soft lg:block" style={{ animationDelay: "1.1s" }}>
-          Drag to turn the stack. Click any door to open it.
+        <p
+          className="hero-copy absolute inset-x-4 bottom-[max(1.5rem,env(safe-area-inset-bottom))] text-center text-[14px] text-ink-soft sm:inset-x-8 lg:text-left"
+          style={{ animationDelay: "1.1s" }}
+        >
+          <span className="lg:hidden">Swipe sideways to turn the stack. Tap a door to open it.</span>
+          <span className="hidden lg:inline">Drag to turn the stack. Click any door to open it.</span>
         </p>
       </div>
     </section>

@@ -133,14 +133,38 @@ export function Playground() {
 
   return (
     <section id="try" className="relative bg-paper">
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-24 sm:px-8 sm:py-32 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-14">
-        <div className="flex flex-col">
+      {/* phones: heading, then the model, then the controls under it. wide: controls left, model right */}
+      <div className="mx-auto grid max-w-[1400px] gap-6 px-4 py-24 sm:gap-10 sm:px-8 sm:py-32 lg:grid-cols-[minmax(0,26rem)_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-8">
+        <div className="lg:col-start-1 lg:row-start-1">
           <h2 className="display text-[clamp(3.2rem,6.5vw,6rem)] text-ink">Try it yourself</h2>
-          <p className="mt-6 max-w-[34ch] text-[18px] text-ink-soft">
-            The same model we built the prototype from. Drag to turn it, click a door, or take a box apart.
+          <p className="mt-4 max-w-[34ch] text-[17px] text-ink-soft sm:mt-6 sm:text-[18px]">
+            The same model we built the prototype from. Drag to turn it, tap a door, or take a box apart.
           </p>
+        </div>
 
-          <div role="tablist" aria-label="View" className="mt-8 inline-flex w-fit rounded-full bg-concrete p-1">
+        <div className="grain relative -mx-1 h-[50svh] min-h-[340px] overflow-hidden rounded-[24px] bg-concrete sm:mx-0 sm:h-[62svh] sm:min-h-[420px] sm:rounded-[28px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[78svh]">
+          <PlayScene
+            mode={mode}
+            resetKey={resetKey}
+            box={box}
+            stack={stack}
+            labels={labels}
+            onBoxDoor={() => setDoor(box.open < 0.5)}
+            onStackDoor={(n) => {
+              const s = stack[n - 1];
+              s.open = s.open > 0.5 ? 0 : 1;
+              s.tap = s.open ? 2 : 0;
+              setStatus(s.open ? `Locker ${pad2(n)} opened.` : `Locker ${pad2(n)} closed.`);
+            }}
+          />
+          {mode === "box" && <PartLabels els={labels} />}
+          <p className="pointer-events-none absolute bottom-4 left-5 z-10 text-[14px] text-ink-soft">
+            {mode === "box" ? "Box 01. Drag to turn, tap the door." : "Stack of 24. Drag to turn, tap a door."}
+          </p>
+        </div>
+
+        <div className="flex flex-col lg:col-start-1 lg:row-start-2">
+          <div role="tablist" aria-label="View" className="inline-flex w-fit rounded-full bg-concrete p-1">
             {(["box", "stack"] as const).map((m) => (
               <button
                 key={m}
@@ -157,7 +181,7 @@ export function Playground() {
           </div>
 
           {mode === "box" ? (
-            <div className="mt-6 flex flex-wrap gap-2.5">
+            <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-6">
               <Btn primary onClick={tapBox}>
                 Tap School ID
               </Btn>
@@ -173,7 +197,7 @@ export function Playground() {
               <Btn onClick={() => setResetKey((k) => k + 1)}>Reset view</Btn>
             </div>
           ) : (
-            <div className="mt-6">
+            <div className="mt-5 sm:mt-6">
               <form
                 className="flex gap-2.5"
                 onSubmit={(e) => {
@@ -206,31 +230,11 @@ export function Playground() {
             </div>
           )}
 
-          <p aria-live="polite" className="mt-8 border-l-[3px] border-amber pl-4 text-[16px] text-ink">
+          <p aria-live="polite" className="mt-6 min-h-[3em] border-l-[3px] border-amber pl-4 text-[16px] text-ink sm:mt-8">
             {status}
           </p>
         </div>
 
-        <div className="grain relative h-[62svh] min-h-[420px] overflow-hidden rounded-[28px] bg-concrete lg:h-[78svh]">
-          <PlayScene
-            mode={mode}
-            resetKey={resetKey}
-            box={box}
-            stack={stack}
-            labels={labels}
-            onBoxDoor={() => setDoor(box.open < 0.5)}
-            onStackDoor={(n) => {
-              const s = stack[n - 1];
-              s.open = s.open > 0.5 ? 0 : 1;
-              s.tap = s.open ? 2 : 0;
-              setStatus(s.open ? `Locker ${pad2(n)} opened.` : `Locker ${pad2(n)} closed.`);
-            }}
-          />
-          {mode === "box" && <PartLabels els={labels} />}
-          <p className="pointer-events-none absolute bottom-4 left-5 z-10 text-[14px] text-ink-soft">
-            {mode === "box" ? "Box 01. Drag to turn." : "Stack of 24. Drag to turn."}
-          </p>
-        </div>
       </div>
     </section>
   );

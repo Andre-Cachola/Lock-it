@@ -22,7 +22,7 @@ function Controls({ mode, resetKey }: { mode: PlayMode; resetKey: number }) {
   const { camera, size } = useThree();
   useEffect(() => {
     const v = VIEWS[mode];
-    const far = size.width < size.height ? 1.45 : 1;
+    const far = size.width < size.height ? (mode === "box" ? 1.2 : 1.45) : 1;
     camera.position.set(v.pos[0] * far, v.pos[1] * far, v.pos[2] * far);
     ref.current?.target.set(...v.tgt);
     ref.current?.update();

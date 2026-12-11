@@ -32,6 +32,7 @@ export function Story() {
   const progress = useRef(0);
   const labels = useRef<LabelEls>([]).current;
   const bar = useRef<HTMLDivElement>(null);
+  const barMobile = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -42,6 +43,7 @@ export function Story() {
       const p = clamp01(-r.top / (r.height - window.innerHeight));
       progress.current = p;
       if (bar.current) bar.current.style.transform = `scaleY(${p})`;
+      if (barMobile.current) barMobile.current.style.transform = `scaleX(${p})`;
       let idx = 0;
       chapters.forEach((c, i) => {
         if (p >= c.from) idx = i;
@@ -65,15 +67,19 @@ export function Story() {
         {/* keeps captions readable when the camera is close */}
         <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[44vw] bg-gradient-to-r from-concrete via-concrete/70 to-transparent lg:block" />
 
-        <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-[1400px] items-end px-4 pb-8 sm:px-8 lg:items-center lg:pb-0">
-          <div className="relative w-full max-w-[26rem] rounded-2xl bg-paper/85 p-6 backdrop-blur-md lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+        <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-[1400px] items-end px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-8 sm:pb-8 lg:items-center lg:pb-0">
+          <div className="relative w-full max-w-[26rem] overflow-hidden rounded-2xl bg-paper/85 p-5 shadow-[0_1px_0_rgba(15,27,51,0.08)] backdrop-blur-md sm:p-6 lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
+            {/* progress along the top edge of the card; the side rail takes over on wide screens */}
+            <div className="absolute inset-x-0 top-0 h-[3px] bg-ink/10 lg:hidden" aria-hidden>
+              <div ref={barMobile} className="h-full w-full origin-left scale-x-0 bg-blue" />
+            </div>
             <h2 className="sr-only">How LOCKIT works</h2>
             {chapters.map((c, i) => (
               <div
                 key={c.title}
                 aria-hidden={i !== active}
                 className={`transition-all duration-500 ease-out-quart ${
-                  i === active ? "relative opacity-100 translate-y-0" : "absolute inset-x-6 top-6 opacity-0 translate-y-4 lg:inset-x-0 lg:top-0"
+                  i === active ? "relative opacity-100 translate-y-0" : "absolute inset-x-5 top-5 opacity-0 translate-y-4 sm:inset-x-6 sm:top-6 lg:inset-x-0 lg:top-0"
                 }`}
               >
                 {c.step ? (
@@ -81,8 +87,8 @@ export function Story() {
                 ) : i === 0 ? (
                   <p className="text-[15px] font-semibold text-ink-soft">Scroll to walk through it</p>
                 ) : null}
-                <h3 className="display mt-2 text-[clamp(3rem,6vw,5.6rem)] text-ink">{c.title}</h3>
-                <p className="mt-4 max-w-[32ch] text-[18px] text-ink-soft">{c.body}</p>
+                <h3 className="display mt-2 text-[clamp(2.7rem,6vw,5.6rem)] text-ink">{c.title}</h3>
+                <p className="mt-3 max-w-[32ch] text-[17px] text-ink-soft sm:mt-4 sm:text-[18px]">{c.body}</p>
               </div>
             ))}
           </div>

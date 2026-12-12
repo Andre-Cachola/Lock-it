@@ -7,7 +7,7 @@ const reasons = [
 
 export function Closing() {
   return (
-    <section className="relative overflow-hidden bg-blue text-paper">
+    <section className="relative overflow-hidden bg-ink text-paper">
       <div className="mx-auto max-w-[1400px] px-4 pt-24 sm:px-8 sm:pt-32">
         <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((r) => (
@@ -22,7 +22,7 @@ export function Closing() {
           <h2 className="display max-w-[12ch] text-[clamp(3.6rem,9vw,9rem)]">Park your motorcycle. Tap. Go to class.</h2>
           <a
             href="#try"
-            className="rounded-full bg-amber px-7 py-4 text-[17px] font-semibold text-ink shadow-[inset_0_-3px_0_rgba(15,27,51,0.18)] transition-transform hover:-translate-y-0.5"
+            className="rounded-full bg-amber px-7 py-4 text-[17px] font-semibold text-ink shadow-[inset_0_-3px_0_rgba(18,40,62,0.18)] transition-transform hover:-translate-y-0.5"
           >
             Try the locker
           </a>

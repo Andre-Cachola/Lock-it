@@ -11,13 +11,13 @@ export const BOX = {
 export const STACK = { cols: 6, rows: 4, platformH: 0.15, platformW: 4.26, platformD: 0.735 };
 
 export const COLORS = {
-  blue: "#2251b8",
-  blueEdge: "#1b4499",
-  steel: "#b9c0c8",
-  steelDark: "#8e96a0",
-  navy: "#14213d",
+  blue: "#164977",
+  blueEdge: "#11395f",
+  steel: "#b5bfc8",
+  steelDark: "#8794a0",
+  navy: "#12283e",
   rubber: "#22262d",
-  amber: "#ffb81c",
+  amber: "#ef5b26",
   go: "#1f9d55",
   helmet: "#d63a2c",
   visor: "#11151c",

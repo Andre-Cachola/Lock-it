@@ -39,13 +39,13 @@ function Blueprint() {
         <rect x="0" y="0" width="420" height="420" />
         <rect x="15" y="15" width="390" height="390" strokeDasharray="2 5" strokeWidth="1.5" />
         <rect x="17" y="17" width="386" height="386" fill="rgba(255,255,255,0.05)" stroke="none" />
-        <rect x="350" y="150" width="42" height="62" stroke="#ffb81c" />
-        <path d="M361 172a10 10 0 0 1 0 18M367 166a18 18 0 0 1 0 30" stroke="#ffb81c" strokeWidth="1.6" />
+        <rect x="350" y="150" width="42" height="62" stroke="#ef5b26" />
+        <path d="M361 172a10 10 0 0 1 0 18M367 166a18 18 0 0 1 0 30" stroke="#ef5b26" strokeWidth="1.6" />
         <path d="M366 240v60" strokeWidth="5" strokeLinecap="round" />
         {[0, 1, 2, 3, 4].map((i) => (
           <path key={i} d={`M45 ${320 + i * 14}h130`} strokeWidth="5" strokeLinecap="round" opacity="0.55" />
         ))}
-        <ellipse cx="200" cy="250" rx="150" ry="140" stroke="#ffb81c" strokeDasharray="8 6" strokeWidth="1.8" />
+        <ellipse cx="200" cy="250" rx="150" ry="140" stroke="#ef5b26" strokeDasharray="8 6" strokeWidth="1.8" />
         <g strokeWidth="1.3">
           <path d="M0 -8v-30M420 -8v-30M15 48v-14M405 48v-14M430 0h48M430 420h48M-8 420h-62M-8 500h-62" />
           <line x1="0" y1="-26" x2="420" y2="-26" markerStart="url(#ar)" markerEnd="url(#ar)" />
@@ -57,7 +57,7 @@ function Blueprint() {
       <g transform="translate(130,70)" fill="currentColor" className="stencil" fontSize="26" textAnchor="middle">
         <text x="210" y="-36">70</text>
         <text x="210" y="70">65 inside</text>
-        <text x="200" y="258" fill="#ffb81c" fontSize="20">helmet space</text>
+        <text x="200" y="258" fill="#ef5b26" fontSize="20">helmet space</text>
         <text x="494" y="216" transform="rotate(90 494 216)">70</text>
         <text x="-72" y="466" transform="rotate(-90 -72 466)">15</text>
         <text x="210" y="468" fontSize="20" opacity="0.7">platform</text>
@@ -85,7 +85,7 @@ export function Specs() {
                 <dd className="text-right text-[19px] font-semibold text-ink">{v}</dd>
               </div>
             ))}
-            <p className="mt-6 rounded-2xl bg-amber/25 p-5 text-[16px] text-ink">
+            <p className="mt-6 rounded-r-2xl border-l-4 border-amber bg-paper p-5 text-[16px] text-ink">
               A full stack stands 2.95 m tall. It should be fixed to the wall, and the top row needs a step stool.
             </p>
           </dl>

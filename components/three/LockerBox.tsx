@@ -17,12 +17,12 @@ function makeGeo() {
     back: new THREE.BoxGeometry(W - 2 * T, H - 2 * T, T),
     door: new THREE.BoxGeometry(DS, DS, DT),
     handle: new THREE.BoxGeometry(0.02, 0.11, 0.024),
-    tap: new THREE.BoxGeometry(0.075, 0.105, 0.006),
-    mat: new THREE.BoxGeometry(0.64, 0.008, D - T - 0.02),
+    tap: new THREE.BoxGeometry(0.043, 0.06, 0.006),
+    mat: new THREE.BoxGeometry(W - 2 * T - 0.01, 0.008, D - T - 0.02),
     pin: new THREE.CylinderGeometry(0.012, 0.012, 0.024, 16),
-    shell: new THREE.SphereGeometry(0.265, 56, 36, 0, Math.PI * 2, 0, Math.PI * 0.6),
-    visor: new THREE.SphereGeometry(0.27, 48, 18, Math.PI / 2 - 0.95, 1.9, Math.PI * 0.3, Math.PI * 0.2),
-    rim: new THREE.TorusGeometry(0.265 * Math.sin(Math.PI * 0.6), 0.02, 12, 64),
+    shell: new THREE.SphereGeometry(0.15, 56, 36, 0, Math.PI * 2, 0, Math.PI * 0.6),
+    visor: new THREE.SphereGeometry(0.155, 48, 18, Math.PI / 2 - 0.95, 1.9, Math.PI * 0.3, Math.PI * 0.2),
+    rim: new THREE.TorusGeometry(0.15 * Math.sin(Math.PI * 0.6), 0.012, 12, 64),
   };
 }
 const getGeo = () => (geo ??= makeGeo());
@@ -114,7 +114,7 @@ export function LockerBox({ n, state, position = [0, 0, 0], withHelmet = false, 
       const sc = range(c.helmet, 0.01, 0.15);
       helmet.current.visible = sc > 0.001;
       helmet.current.scale.setScalar(sc);
-      helmet.current.position.set(0, T + 0.09 + (1 - h) * 0.32, (1 - h) * 1.5);
+      helmet.current.position.set(0, T + 0.09 + (1 - h) * 0.32, (1 - h) * 0.8);
       helmet.current.rotation.y = (1 - h) * 0.9 + Math.sin(clock.clock.elapsedTime * 0.8) * 0.05 * e;
     }
 
@@ -187,7 +187,7 @@ export function LockerBox({ n, state, position = [0, 0, 0], withHelmet = false, 
           [-1, 1],
           [1, 1],
         ].map(([sx, sz], i) => (
-          <mesh key={i} geometry={g.pin} material={m.handle} position={[sx * 0.29, T / 2 + 0.012, sz * 0.27]} />
+          <mesh key={i} geometry={g.pin} material={m.handle} position={[sx * (W / 2 - 0.07), T / 2 + 0.012, sz * (D / 2 - 0.07)]} />
         ))}
         <group position={[0, 0.1, 0]}>{label(0)}</group>
       </group>
@@ -209,21 +209,21 @@ export function LockerBox({ n, state, position = [0, 0, 0], withHelmet = false, 
         <group position={[DS / 2, 0, 0]}>
           <mesh geometry={g.door} material={m.doorMats} castShadow {...onDoor} />
           <mesh geometry={g.handle} material={m.handle} position={[DS / 2 - 0.06, -0.06, DT / 2 + 0.012]} />
-          <mesh geometry={g.tap} material={m.tap} position={[DS / 2 - 0.075, 0.12, DT / 2 + 0.003]} />
+          <mesh geometry={g.tap} material={m.tap} position={[DS / 2 - 0.055, 0.08, DT / 2 + 0.003]} />
           <group position={[-0.12, -0.4, 0.06]}>{label(5)}</group>
-          <group position={[DS / 2 - 0.075, 0.42, 0.05]}>{label(6)}</group>
+          <group position={[DS / 2 - 0.055, 0.22, 0.05]}>{label(6)}</group>
         </group>
       </group>
 
       {withHelmet && (
         <group ref={helmet} visible={false}>
-          <mesh geometry={g.shell} material={m.shell} position={[0, 0.265 * 0.31, 0]} castShadow />
-          <mesh geometry={g.visor} material={m.visor} position={[0, 0.265 * 0.31, 0]} />
+          <mesh geometry={g.shell} material={m.shell} position={[0, 0.15 * 0.31, 0]} castShadow />
+          <mesh geometry={g.visor} material={m.visor} position={[0, 0.15 * 0.31, 0]} />
           <mesh
             geometry={g.rim}
             material={m.visor}
             rotation={[Math.PI / 2, 0, 0]}
-            position={[0, 0.265 * 0.31 + 0.265 * Math.cos(Math.PI * 0.6), 0]}
+            position={[0, 0.15 * 0.31 + 0.15 * Math.cos(Math.PI * 0.6), 0]}
           />
         </group>
       )}

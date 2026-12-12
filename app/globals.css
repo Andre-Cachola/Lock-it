@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --concrete: #e8edef;
-  --paper: #f8f9f8;
+  --concrete: #f2eddf;
+  --paper: #faf7ee;
   --ink: #12283e;
   --ink-soft: #546471;
   --blue: #164977;
@@ -164,8 +164,8 @@ html.lenis body {
 /* Grid paper behind the problem illustrations, matching the 3D floor */
 .blueprint {
   background-image:
-    linear-gradient(rgba(18, 40, 62, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(18, 40, 62, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(92, 82, 61, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92, 82, 61, 0.16) 1px, transparent 1px);
   background-size: 32px 32px;
   background-position: -1px -1px;
 }

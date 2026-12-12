@@ -13,8 +13,8 @@ import { useInView } from "./useInView";
 export type PlayMode = "box" | "stack";
 
 const VIEWS: Record<PlayMode, { pos: [number, number, number]; tgt: [number, number, number] }> = {
-  box: { pos: [2.3, 1.7, 3.1], tgt: [0, 0.4, 0] },
-  stack: { pos: [4.6, 2.4, 7.6], tgt: [0, 1.4, 0] },
+  box: { pos: [1.35, 1, 1.8], tgt: [0, 0.23, 0] },
+  stack: { pos: [2.8, 1.5, 4.7], tgt: [0, 0.95, 0] },
 };
 
 function Controls({ mode, resetKey }: { mode: PlayMode; resetKey: number }) {

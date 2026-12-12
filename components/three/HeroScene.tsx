@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { PresentationControls } from "@react-three/drei";
 import { easing } from "maath";
-import { newBoxState, STACK } from "@/lib/locker";
+import { BOX, newBoxState, STACK } from "@/lib/locker";
 import { Stack } from "./Stack";
 import { FloorGrid, Studio } from "./Studio";
 import { prefersReducedMotion, useInView } from "./useInView";
@@ -13,16 +13,16 @@ import { prefersReducedMotion, useInView } from "./useInView";
 /** Free strip of the canvas (px from its top) that the stack should fit into on narrow screens. */
 export type Band = () => [number, number] | null;
 
-const STACK_TOP = new THREE.Vector3(0, 2.95, 0);
+const STACK_TOP = new THREE.Vector3(0, STACK.platformH + STACK.rows * BOX.h, 0);
 const STACK_FOOT = new THREE.Vector3(0, 0, 0);
 const v = new THREE.Vector3();
 const probe = new THREE.PerspectiveCamera();
 
 /** Where the narrow-screen camera rests, before any pointer lean. */
 function restPos(dist: number): [number, number, number] {
-  return [dist * 0.32, 2.6, dist * 0.94];
+  return [dist * 0.32, 1.5, dist * 0.94];
 }
-const NARROW_LOOK = new THREE.Vector3(0.15, 2.6, 0);
+const NARROW_LOOK = new THREE.Vector3(0.15, 1.5, 0);
 
 /** Screen rows (px) of the stack's top and foot, seen from the resting camera. */
 function stackRows(cam: THREE.PerspectiveCamera, dist: number, h: number) {
@@ -47,7 +47,7 @@ function Rig({ children, band }: { children: React.ReactNode; band?: Band }) {
   // on narrow screens, back the camera off until the whole stack fits across
   const aspect = size.width / size.height;
   const halfH = Math.atan(Math.tan((15 * Math.PI) / 180) * aspect);
-  const fitDist = wide ? 12.5 : Math.max(11, 2.55 / Math.tan(halfH));
+  const fitDist = wide ? 8 : Math.max(7, 1.5 / Math.tan(halfH));
   useFrame((state, dt) => {
     const cam = state.camera as THREE.PerspectiveCamera;
     const strip = wide ? null : band?.();
@@ -72,12 +72,12 @@ function Rig({ children, band }: { children: React.ReactNode; band?: Band }) {
     // the camera leans toward the pointer
     const px = state.pointer.x * (wide ? 0.9 : 0.3);
     const py = state.pointer.y * (wide ? 0.5 : 0.2);
-    if (wide) easing.damp3(state.camera.position, [3.6 + px, 2.6 + py, dist], 0.6, dt);
+    if (wide) easing.damp3(state.camera.position, [2.2 + px, 1.5 + py, dist], 0.6, dt);
     else {
       const [x, y, z] = restPos(dist);
       easing.damp3(state.camera.position, [x + px, y + py, z], 0.6, dt);
     }
-    if (wide) state.camera.lookAt(-2.9, 1.25, 0);
+    if (wide) state.camera.lookAt(-1.65, 0.72, 0);
     else state.camera.lookAt(NARROW_LOOK);
   });
   return (
@@ -123,7 +123,7 @@ export default function HeroScene({ band }: { band?: Band }) {
       <Canvas
         frameloop={inView ? "always" : "never"}
         dpr={[1, 1.75]}
-        camera={{ position: [3.6, 2.6, 12.5], fov: 30 }}
+        camera={{ position: [2.2, 1.5, 8], fov: 30 }}
         gl={{ antialias: true, alpha: true }}
         onPointerMissed={() => (document.body.style.cursor = "")}
       >

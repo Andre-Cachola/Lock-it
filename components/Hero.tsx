@@ -57,7 +57,7 @@ export function Hero() {
             <dl className="mt-10 hidden max-w-[28rem] grid-cols-3 border-t border-ink/15 pt-4 sm:grid">
               {[
                 ["24", "lockers per stack"],
-                ["65 cm", "inside each box"],
+                ["35 cm", "inside each box"],
                 ["1 tap", "to open"],
               ].map(([v, k]) => (
                 <div key={k}>

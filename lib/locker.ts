@@ -1,14 +1,14 @@
 // Real LOCKIT dimensions, in metres (1 unit = 1 m).
 export const BOX = {
-  w: 0.7,
-  h: 0.7,
-  d: 0.675,
+  w: 0.4,
+  h: 0.4,
+  d: 0.4,
   panel: 0.025,
-  door: 0.646,
+  door: 0.346,
   doorT: 0.018,
 } as const;
 
-export const STACK = { cols: 6, rows: 4, platformH: 0.15, platformW: 4.26, platformD: 0.735 };
+export const STACK = { cols: 6, rows: 4, platformH: 0.15, platformW: 2.46, platformD: 0.46 };
 
 export const COLORS = {
   blue: "#164977",
@@ -79,7 +79,7 @@ export const PART_LABELS = [
   ["Top panel", "4 stacking pins"],
   ["Bottom panel", "Pin holes underneath"],
   ["Side panel", "2.5 cm thick"],
-  ["Back panel", "Solid, 70 × 70 cm"],
+  ["Back panel", "Solid, 40 × 40 cm"],
   ["Rubber mat", "Keeps the helmet still"],
   ["Door", "Vent slots, your number"],
   ["ID tap zone", "Hold your School ID here"],
@@ -87,4 +87,3 @@ export const PART_LABELS = [
 
 /** DOM nodes for the part labels, filled by <PartLabels> outside the canvas. */
 export type LabelEls = (HTMLDivElement | null)[];
-

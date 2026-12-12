@@ -9,10 +9,10 @@ import {
   useTransform,
 } from "motion/react";
 
-const INK = "#0f1b33";
+const INK = "#12283e";
 const RED = "#d63a2c";
-const AMBER = "#ffb81c";
-const BLUE = "#2251b8";
+const AMBER = "#ef5b26";
+const BLUE = "#164977";
 
 function Helmet({
   x,
@@ -62,7 +62,7 @@ function Motorcycle() {
       <path d="M84 224 A46 46 0 0 1 152 192" stroke={INK} strokeWidth="8" fill="none" />
       <path d="M324 210 A42 42 0 0 1 394 220" stroke={INK} strokeWidth="8" fill="none" />
       {/* engine */}
-      <rect x="196" y="194" width="72" height="46" rx="8" fill="#4a5468" />
+      <rect x="196" y="194" width="72" height="46" rx="8" fill="#546471" />
       <path d="M210 206 h44 M210 216 h44 M210 226 h44" stroke="#8a95a0" strokeWidth="3" />
       {/* body and tank */}
       <path d="M170 176 H250 Q270 148 300 146 L318 152 L298 198 H190 Z" fill={BLUE} />

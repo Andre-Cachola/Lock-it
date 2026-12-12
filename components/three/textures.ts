@@ -45,8 +45,8 @@ function make(key: string, w: number, h: number, draw: (ctx: CanvasRenderingCont
 export function doorTexture(n: number) {
   return make(`door-${n}`, 512, 512, (ctx, fam) => {
     const g = ctx.createLinearGradient(0, 0, 512, 512);
-    g.addColorStop(0, "#2a5cc6");
-    g.addColorStop(1, "#1f4cad");
+    g.addColorStop(0, "#1d5a8e");
+    g.addColorStop(1, "#164977");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 512, 512);
 
@@ -65,7 +65,7 @@ export function doorTexture(n: number) {
     ctx.fillText("LOCKIT", 58, 270);
 
     // vent slots
-    ctx.fillStyle = "#0e2457";
+    ctx.fillStyle = "#0c1c2a";
     for (let i = 0; i < 5; i++) {
       roundRect(ctx, 58, 372 + i * 22, 210, 9, 4.5);
     }
@@ -77,7 +77,7 @@ export function tapTexture() {
   return make("tap", 128, 192, (ctx) => {
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, 128, 192);
-    ctx.strokeStyle = "#0f1b33";
+    ctx.strokeStyle = "#12283e";
     ctx.lineWidth = 9;
     ctx.lineCap = "round";
     for (let i = 0; i < 3; i++) {
@@ -90,7 +90,7 @@ export function tapTexture() {
 
 export function platformTexture() {
   return make("platform", 2048, 96, (ctx, fam) => {
-    ctx.fillStyle = "#14213d";
+    ctx.fillStyle = "#12283e";
     ctx.fillRect(0, 0, 2048, 96);
     ctx.fillStyle = "rgba(255,255,255,0.85)";
     ctx.font = `800 54px ${fam}`;

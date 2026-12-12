@@ -43,7 +43,7 @@ export function Hero() {
             <div className="pointer-events-auto mt-7 flex flex-wrap gap-3">
               <a
                 href="#try"
-                className="rounded-full bg-amber px-6 py-3.5 text-[16px] font-semibold text-ink shadow-[inset_0_-3px_0_rgba(15,27,51,0.18)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
+                className="rounded-full bg-amber px-6 py-3.5 text-[16px] font-semibold text-ink shadow-[inset_0_-3px_0_rgba(18,40,62,0.18)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
               >
                 Try the locker
               </a>

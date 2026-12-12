@@ -28,7 +28,7 @@ function Btn({
       aria-pressed={pressed}
       className={`min-h-11 rounded-full px-5 text-[15px] font-semibold transition-[transform,background-color,color,border-color] duration-200 active:scale-[0.97] ${
         primary
-          ? "bg-amber text-ink shadow-[inset_0_-3px_0_rgba(15,27,51,0.18)] hover:-translate-y-0.5"
+          ? "bg-amber text-ink shadow-[inset_0_-3px_0_rgba(18,40,62,0.18)] hover:-translate-y-0.5"
           : pressed
             ? "border border-ink bg-ink text-paper"
             : "border border-ink/20 bg-paper text-ink hover:border-ink/60"
@@ -217,7 +217,7 @@ export function Playground() {
                 </label>
                 <button
                   type="submit"
-                  className="mt-auto h-12 rounded-full bg-amber px-6 text-[15px] font-semibold text-ink shadow-[inset_0_-3px_0_rgba(15,27,51,0.18)] transition-transform hover:-translate-y-0.5"
+                  className="mt-auto h-12 rounded-full bg-amber px-6 text-[15px] font-semibold text-ink shadow-[inset_0_-3px_0_rgba(18,40,62,0.18)] transition-transform hover:-translate-y-0.5"
                 >
                   Tap ID
                 </button>

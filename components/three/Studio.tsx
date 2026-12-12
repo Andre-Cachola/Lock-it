@@ -16,7 +16,7 @@ export function Studio({ shadowY = 0, shadowScale = 12 }: { shadowY?: number; sh
         <Lightformer form="rect" intensity={0.6} color="#ffb38f" position={[0, -2, 6]} scale={[10, 2, 1]} />
         <mesh scale={50}>
           <sphereGeometry />
-          <meshBasicMaterial color="#e8edef" side={1} />
+          <meshBasicMaterial color="#f2eddf" side={1} />
         </mesh>
       </Environment>
       <ContactShadows position={[0, shadowY + 0.001, 0]} scale={shadowScale} blur={2.4} opacity={0.5} far={4} resolution={1024} color="#12283e" />

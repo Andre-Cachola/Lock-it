@@ -7,13 +7,13 @@ const reasons = [
 
 export function Closing() {
   return (
-    <section className="relative overflow-hidden bg-ink text-paper">
+    <section className="relative overflow-hidden bg-concrete text-ink">
       <div className="mx-auto max-w-[1400px] px-4 pt-24 sm:px-8 sm:pt-32">
         <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((r) => (
-            <div key={r.title} className="border-t border-paper/25 pt-5">
+            <div key={r.title} className="border-t border-line pt-5">
               <h3 className="text-[20px] font-semibold">{r.title}</h3>
-              <p className="mt-2 max-w-[30ch] text-paper/75">{r.body}</p>
+              <p className="mt-2 max-w-[30ch] text-ink-soft">{r.body}</p>
             </div>
           ))}
         </div>
@@ -29,8 +29,8 @@ export function Closing() {
         </div>
       </div>
 
-      <footer className="mx-auto mt-24 flex max-w-[1400px] flex-col gap-2 border-t border-paper/20 px-4 py-8 text-[15px] text-paper/70 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <span className="stencil text-[24px] font-extrabold text-paper">LOCKIT</span>
+      <footer className="mx-auto mt-24 flex max-w-[1400px] flex-col gap-2 border-t border-line px-4 py-8 text-[15px] text-ink-soft sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <span className="stencil text-[24px] font-extrabold text-ink">LOCKIT</span>
         <span>A student prototype, 2026. Helmet lockers that open with your School ID.</span>
       </footer>
     </section>
